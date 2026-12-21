@@ -55,6 +55,33 @@ EventHub/
 - Passwords are securely hashed.
 - Environment variables are excluded from GitHub.
 
+
+---
+
+## Application Screenshots
+
+### 1. Student Homepage
+![Student Homepage](screenshots/student-homepage.png)
+
+### 2. Student Registration
+![Student Registration](screenshots/student-registration.png)
+
+### 3. Registration Confirmation
+![Registration Receipt](screenshots/registration-receipt.png)
+
+### 4. Admin Login
+![Admin Login](screenshots/admin-login.png)
+
+### 5. Admin Dashboard
+![Admin Dashboard](screenshots/admin-dashboard.png)
+
+### 6. Event Management
+![Event Management](screenshots/event-management.png)
+
+### 7. Participant Management
+![Participant Management](screenshots/participant-management.png)
+
+
 ## Author
 
 **Saif Ali Khan**
