@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EventHub | Admin Dashboard</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body class="dashboard-body">
+
+    <aside class="sidebar">
+        <h2>EventHub</h2>
+        <p class="sidebar-label">ADMIN PANEL</p>
+
+        <a href="#overview" class="active">Dashboard</a>
+        <a href="#events">Events</a>
+        <a href="#participants">Participants</a>
+
+        <button id="logoutButton" class="logout-button">Logout</button>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Dashboard Overview</h1>
+                <p>Welcome to your EventHub administration panel.</p>
+            </div>
+            <span id="adminName">Administrator</span>
+        </header>
+
+        <!-- Dashboard Statistics -->
+        <section id="overview" class="stats-grid">
+            <div class="stat-card">
+                <p>Total Events</p>
+                <h2 id="totalEvents">--</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Total Registrations</p>
+                <h2 id="totalRegistrations">--</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Available Seats</p>
+                <h2 id="availableSeats">--</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Completed / Closed</p>
+                <h2 id="completedEvents">--</h2>
+            </div>
+        </section>
+
+        <!-- Event Management -->
+        <section id="events" class="content-card">
+            <div class="section-heading">
+                <div>
+                    <h2>Event Management</h2>
+                    <p>Add, edit and delete college events.</p>
+                </div>
+
+                <button type="button" id="addEventButton">
+                    + Add New Event
+                </button>
+            </div>
+
+            <p id="eventMessage" role="status"></p>
+
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Event Name</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Venue</th>
+                            <th>Total Seats</th>
+                            <th>Available Seats</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="eventsTableBody">
+                        <tr>
+                            <td colspan="8">Loading events...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Add / Edit Event Form -->
+        <section id="eventFormSection" class="content-card" hidden>
+            <h2 id="eventFormTitle">Add New Event</h2>
+
+            <form id="eventForm">
+                <input type="hidden" id="eventId">
+
+                <div class="form-grid">
+                    <div>
+                        <label for="eventName">Event Name</label>
+                        <input type="text" id="eventName" required>
+                    </div>
+
+                    <div>
+                        <label for="eventDate">Event Date</label>
+                        <input type="date" id="eventDate" required>
+                    </div>
+
+                    <div>
+                        <label for="eventTime">Event Time</label>
+                        <input type="time" id="eventTime" required>
+                    </div>
+
+                    <div>
+                        <label for="eventVenue">Venue</label>
+                        <input type="text" id="eventVenue" required>
+                    </div>
+
+                    <div>
+                        <label for="eventOrganizer">Organizer</label>
+                        <input type="text" id="eventOrganizer" required>
+                    </div>
+
+                    <div>
+                        <label for="totalSeats">Total Seats</label>
+                        <input type="number" id="totalSeats" min="1" required>
+                    </div>
+
+                    <div class="full-width">
+                        <label for="eventDescription">Description</label>
+                        <textarea id="eventDescription" rows="4" required></textarea>
+                    </div>
+                </div>
+
+                <p id="eventFormMessage" role="alert"></p>
+
+                <button type="submit" id="saveEventButton">
+                    Save Event
+                </button>
+
+                <button type="button" id="cancelEventButton">
+                    Cancel
+                </button>
+            </form>
+        </section>
+
+        
+<!-- Participant Management -->
+<section id="participants" class="content-card">
+
+    <div class="section-heading">
+        <div>
+            <h2>Participant Management</h2>
+            <p>View, search, filter and manage event registrations.</p>
+        </div>
+    </div>
+
+    <div class="participant-filters">
+
+        <input
+            type="text"
+            id="participantSearch"
+            placeholder="Search name, email or mobile..."
+        >
+
+        <select id="participantEventFilter">
+            <option value="">All Events</option>
+        </select>
+
+    </div>
+
+    <p id="participantMessage" role="status"></p>
+
+    <div class="table-container">
+
+        <table class="data-table">
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Mobile</th>
+                    <th>College</th>
+                    <th>Event</th>
+                    <th>Registration Date</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="participantsTableBody">
+                <tr>
+                    <td colspan="9">Loading participants...</td>
+                </tr>
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+    </main>
+
+    <script src="admin.js"></script>
+</body>
+</html>
